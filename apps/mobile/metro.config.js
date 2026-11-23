@@ -28,12 +28,21 @@ config.resolver.extraNodeModules = tamaguiSingletons.reduce((acc, pkg) => {
 // Resolve the tsconfig `@/*` alias here: Expo injects its tsconfig-paths resolver
 // only after metro.config.js runs, so the Tamagui compiler would never see it.
 const aliasPrefix = "@/";
+// @sentry/react-native probes this pre-v58 internal path in try/catch; stubbing
+// here avoids Metro's 4 invalid-exports warnings before Sentry's resolver runs.
+const REMOVED_EXPO_ROUTER_STORE = "expo-router/build/global-state/router-store";
 const upstreamResolveRequest =
 	config.resolver.resolveRequest ??
 	((context, moduleName, platform) =>
 		context.resolveRequest(context, moduleName, platform));
 
 config.resolver.resolveRequest = (context, moduleName, platform) => {
+	const isRemovedRouterStore = moduleName === REMOVED_EXPO_ROUTER_STORE;
+
+	if (isRemovedRouterStore) {
+		return { type: "empty" };
+	}
+
 	const isAlias = moduleName.startsWith(aliasPrefix);
 
 	if (!isAlias) {
