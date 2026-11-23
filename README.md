@@ -38,9 +38,25 @@ The backend's `npm run dev` runs the whole API as a Docker Compose service (with
 cd apps/backend
 npm run db                 # start just the PostgreSQL container (host port 5433)
 npm run db:migrate         # apply migrations (prisma migrate dev)
+npm run db:seed            # seed the demo account (24 recipes)
 npm test                   # vitest suite against meal_planner_test
 npm run pgadmin            # optional DB browser at http://localhost:5050
 ```
+
+### Demo account
+
+`npm run db:seed` (also run by `npm run db:reset`) creates a demo account and
+24 representative recipes, so the app has content before any import. Re-running
+the seed replaces that account's recipes; it refuses to run when
+`NODE_ENV=production`.
+
+| | |
+| --- | --- |
+| Email | `demo@kes.app` |
+| Password | `KesDemo12345!` |
+
+Override the defaults with `SEED_USER_EMAIL`, `SEED_USER_PASSWORD` and
+`SEED_USER_NAME`.
 
 ## Run the backend in Docker
 

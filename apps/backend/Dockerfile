@@ -21,7 +21,10 @@ COPY apps/backend/prisma7.config.ts apps/backend/
 FROM base AS deps
 # No --ignore-scripts: `allowScripts` in the root package.json gates the
 # prisma / @prisma/engines / @swc/core postinstalls the build and migrate need.
-RUN npm ci --workspace @meal-planner/backend --include-workspace-root
+# The cache mount survives layer invalidation (lockfile/node bumps), so a
+# changed lockfile re-validates against already-downloaded tarballs.
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci --workspace @meal-planner/backend --include-workspace-root --no-audit --no-fund
 
 FROM deps AS development
 COPY --chown=node:node apps/backend/nest-cli.json apps/backend/tsconfig.json apps/backend/tsconfig.build.json apps/backend/
@@ -44,7 +47,8 @@ RUN npx prisma generate && npm run build
 FROM base AS prod-deps
 # Runtime modules only. Scripts are skipped because `prisma` is a devDependency here,
 # and the client is already compiled into `dist`.
-RUN npm ci --omit=dev --ignore-scripts --workspace @meal-planner/backend --include-workspace-root
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci --omit=dev --ignore-scripts --workspace @meal-planner/backend --include-workspace-root --no-audit --no-fund
 
 # Dev dependencies intact, so the prisma CLI and its engines are available.
 FROM deps AS migrate

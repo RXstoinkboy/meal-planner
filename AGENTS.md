@@ -93,6 +93,8 @@ npm run prod:up            # docker-compose.prod.yml: migrate -> api via Traefik
 npm run prod:down
 npm run db:migrate         # prisma migrate dev (creates + applies)
 npm run db:deploy          # prisma migrate deploy (CI/production)
+npm run db:reset           # drop + recreate + re-seed
+npm run db:seed            # seed the demo collection (dev only)
 npm run db:studio          # prisma studio
 npm run type-check
 npm run lint
@@ -174,4 +176,5 @@ types). No registry, no committed openapi.json
 - Backend tests truncate `users` (cascades) before each test and refuse to run unless `DATABASE_URL` points at a `*_test` database. The test database is created by `docker/init-test-db.sh` on the first compose init — after migrating from the Adonis setup, run `docker compose down -v` once.
 - Expo injects its `tsconfig.json` `paths` resolver **after** `metro.config.js` is evaluated (it builds a new resolver object in `@expo/cli`'s `withMetroResolvers`), so `@tamagui/metro-plugin`'s compiler frontend — constructed while `metro.config.js` loads — never sees `@/`. Hence the alias is declared twice: in `tsconfig.json` (tsc/ESLint) and as an explicit `resolveRequest` in `apps/mobile/metro.config.js`. Keep both in sync or the Tamagui compiler logs `metro/resolve-failed` warnings for every `@/…` import.
 - Expo pins companion packages to `~58.0.x` — run `npx expo install <pkg>` for Expo libs instead of `npm install`, and check with `npx expo install --check`.
+- The dev scripts raise node's heap (`NODE_OPTIONS=--max-old-space-size=6144`): `reactCompiler` dev transforms retain memory across HMR invalidations and the ~4GB default OOMed (`Ineffective mark-compacts`) after ~15 min with a browser attached.
 - The migration that produced this backend is documented in `docs/migration-p0-findings.md` (why zod stayed, plus the version traps).
