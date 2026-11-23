@@ -1,4 +1,5 @@
 // Design tokens from docs/DESIGN.md. Light-only until a dark palette exists.
+import { animations } from "./animations";
 import { createV6Config, withTailwindTypeScale } from "@tamagui/config/v6";
 import { createFont, createTamagui } from "tamagui";
 
@@ -225,6 +226,7 @@ const baseConfig = createV6Config({ themes });
 
 const tamaguiConfig = createTamagui({
 	...baseConfig,
+	animations,
 	fonts: {
 		body: makeFont(APP_FONTS.body),
 		label: makeFont(APP_FONTS.label),

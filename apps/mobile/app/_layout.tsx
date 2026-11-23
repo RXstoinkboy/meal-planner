@@ -61,6 +61,14 @@ function RootLayout() {
 				<StatusBar style="dark" />
 				<Stack>
 					<Stack.Screen name="index" />
+					<Stack.Screen
+						name="recipes/index"
+						options={{ headerShown: false }}
+					/>
+					<Stack.Screen
+						name="recipes/[id]"
+						options={{ headerShown: false }}
+					/>
 				</Stack>
 			</TamaguiProvider>
 		</PersistQueryClientProvider>

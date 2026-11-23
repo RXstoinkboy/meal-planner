@@ -198,6 +198,16 @@ Hierarchy uses **tonal layering** plus the prototype's shadows, implemented as `
 
 Shadows come from the prototype's Tailwind classes. React Native approximates negative spread and multi-shadow values; web is exact.
 
+## Motion
+
+Motion uses the Tamagui preset table (`quickest` … `superBouncy`) through a platform split in `apps/mobile/animations.ts` / `animations.native.ts`: the CSS driver on web (spring curves as CSS, no JS) and Reanimated on native. Use `transition="quick"` (or a plain duration such as `"200ms"`) with `hoverStyle`/`pressStyle`:
+
+```tsx
+<Button transition="quick" pressStyle={{ scale: 0.98 }} />
+```
+
+The design's `scale(0.98)` press compression and colour transitions come from these presets; do not add per-component animation config.
+
 ## Shapes
 
 The interface uses an organic curved geometry with the Tailwind radius ladder:
@@ -307,6 +317,26 @@ All families share one type scale, so `fontSize`, `lineHeight` and `letterSpacin
 
 Every weight is a distinct family because `expo-font` registers one style per name on both native and web. Stock `ButtonText` hardcodes `fontWeight: 600`, so a label on the 400 family may be synthesized bold on web/Android until a themed Button primitive exists.
 
+Use the primitives from `@/components` instead of spelling the four props:
+
+| component | type styles |
+| --- | --- |
+| `Display` | `display-hero-mobile`, `display-hero` at `md` and up |
+| `Headline size="lg"` / `"md"` / `"sm"` | `headline-lg` / `headline-md` / `headline-sm` |
+| `Body size="lg"` / `"md"` / `"sm"` | `body-lg` / `body-md` / `body-sm` |
+| `Label size="lg"` / `"md"` | `label-lg` / `label-md` |
+| `Overline` | `label-sm` (700 weight; uppercase is a use-site choice) |
+
+```tsx
+<Display>Kęs</Display>
+<Headline size="lg">Twoje Przepisy</Headline>
+<Body size="sm" color="on-surface-variant">25 min · 4 porcje</Body>
+<Label size="md">Sortuj: Ostatnio dodane</Label>
+<Overline>Szybki import</Overline>
+```
+
+The primitives keep `Text`'s default `color` (the active theme's `color`), so they inherit inside `<Theme>` and accept an explicit palette token as usual.
+
 ### Example
 
 ```tsx
@@ -323,15 +353,10 @@ Every weight is a distinct family because `expo-font` registers one style per na
     borderColor="outline-variant"
     boxShadow="sm"
   >
-    <Text
-      fontFamily="heading"
-      fontSize="headline-sm"
-      lineHeight="headline-sm"
-      letterSpacing="headline-sm"
-      color="on-surface"
-    >
-      Kremowe curry z ciecierzycą
-    </Text>
+    <Headline size="sm">Kremowe curry z ciecierzycą</Headline>
+    <Body size="sm" color="on-surface-variant">
+      25 min · 4 porcje
+    </Body>
     <Button theme="primary">+ Jadłospis</Button>
   </YStack>
 </YStack>

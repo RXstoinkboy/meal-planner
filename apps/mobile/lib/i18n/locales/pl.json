@@ -1,0 +1,72 @@
+{
+	"recipes": {
+		"navLabel": "Przepisy",
+		"eyebrow": "Kolekcja kulinarna",
+		"title": "Twoje Przepisy",
+		"subtitle": "Zbalansowane, przetestowane i gotowe do zaplanowania w Twoim tygodniu.",
+		"count_one": "{{count}} przepis",
+		"count_few": "{{count}} przepisy",
+		"count_many": "{{count}} przepisów",
+		"count_other": "{{count}} przepisu",
+		"catalogue": "Katalog dań",
+		"sort": "Sortuj: Ostatnio dodane",
+		"minutes": "{{minutes}} min",
+		"servings_one": "{{count}} porcja",
+		"servings_few": "{{count}} porcje",
+		"servings_many": "{{count}} porcji",
+		"servings_other": "{{count}} porcji",
+		"card": {
+			"open": "Otwórz przepis: {{title}}"
+		},
+		"source": {
+			"manual": "Notatka ręczna",
+			"link": "Import z linku",
+			"image": "Zeskanowane ze zdjęcia",
+			"pdf": "Import z PDF",
+			"suggestion": "Sugestia Kęs"
+		},
+		"empty": {
+			"title": "Brak przepisów",
+			"body": "Twoja kolekcja jest pusta. Nowe przepisy pojawią się tutaj."
+		},
+		"error": {
+			"title": "Nie udało się wczytać przepisów",
+			"body": "Sprawdź połączenie i spróbuj ponownie.",
+			"retry": "Spróbuj ponownie"
+		},
+		"detail": {
+			"back": "Wróć do przepisów",
+			"delete": "Usuń przepis",
+			"deleteConfirm": "Potwierdź usunięcie",
+			"deleteFailed": "Nie udało się usunąć przepisu. Spróbuj ponownie.",
+			"notFound": {
+				"title": "Nie znaleziono przepisu",
+				"body": "Przepis mógł zostać usunięty z Twojej kolekcji."
+			},
+			"error": {
+				"title": "Nie udało się wczytać przepisu",
+				"body": "Sprawdź połączenie i spróbuj ponownie.",
+				"retry": "Spróbuj ponownie"
+			},
+			"ingredients": "Składniki",
+			"steps": "Przygotowanie",
+			"stepsCount_one": "{{count}} krok",
+			"stepsCount_few": "{{count}} kroki",
+			"stepsCount_many": "{{count}} kroków",
+			"stepsCount_other": "{{count}} kroku",
+			"notes": "Twoje notatki kulinarne",
+			"optional": "opcjonalne",
+			"stepDuration": "ok. {{minutes}} min",
+			"sourceLink": "Zaimportowano z: {{host}}",
+			"facts": {
+				"title": "Szczegóły",
+				"total": "Łącznie",
+				"prep": "Przygotowanie",
+				"cook": "Gotowanie",
+				"servings": "Porcje",
+				"cuisine": "Kuchnia"
+			},
+			"equipment": "Wymagany sprzęt"
+		}
+	}
+}

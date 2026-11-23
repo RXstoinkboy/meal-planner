@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { YStack, Text, Input, Button, Spinner } from "@/components";
+import { Body, Headline, Input, Button, Spinner, YStack } from "@/components";
 import { fieldErrors } from "@/lib/api/error";
 import { events, track } from "@/lib/analytics";
 import { useLogin, useSignup, type AuthForm } from "@/features/auth/api";
@@ -22,9 +22,7 @@ export function AuthView() {
 
 	return (
 		<YStack grow={1} justify="center" p="5" gap="4" bg="surface">
-			<Text fontSize="8" fontWeight="bold">
-				{t("app.name")}
-			</Text>
+			<Headline size="lg">{t("app.name")}</Headline>
 
 			{mode === "signup" && (
 				<Input
@@ -58,17 +56,19 @@ export function AuthView() {
 			)}
 
 			{mutation.isError && Object.keys(errors).length === 0 && (
-				<Text color="error">
+				<Body size="sm" color="error">
 					{String(mutation.error?.message ?? t("auth.requestFailed"))}
-				</Text>
+				</Body>
 			)}
 			{Object.entries(errors).map(([field, message]) => (
-				<Text key={field} color="error">
+				<Body key={field} size="sm" color="error">
 					{message}
-				</Text>
+				</Body>
 			))}
 
 			<Button
+				transition="quick"
+				scale="press:0.98"
 				onPress={() => {
 					track(
 						mode === "login"

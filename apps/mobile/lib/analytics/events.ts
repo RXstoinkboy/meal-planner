@@ -22,6 +22,7 @@
  *   },
  */
 const authBase = "auth" as const;
+const recipesBase = "recipes" as const;
 
 export const events = {
 	auth: {
@@ -29,6 +30,13 @@ export const events = {
 		signupButtonClicked: `${authBase}_signup_button_clicked`,
 		loginButtonClicked: `${authBase}_login_button_clicked`,
 		logoutButtonClicked: `${authBase}_logout_button_clicked`,
+		recipesButtonClicked: `${authBase}_recipes_button_clicked`,
+	},
+	recipes: {
+		base: recipesBase,
+		cardClicked: `${recipesBase}_card_clicked`,
+		deleteButtonClicked: `${recipesBase}_delete_button_clicked`,
+		sourceLinkClicked: `${recipesBase}_source_link_clicked`,
 	},
 } as const;
 

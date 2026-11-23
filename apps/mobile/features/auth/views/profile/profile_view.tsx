@@ -1,10 +1,12 @@
+import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { YStack, Text, Button, Spinner } from "@/components";
+import { Body, Button, Display, Headline, Spinner, YStack } from "@/components";
 import { events, track } from "@/lib/analytics";
 import { useLogout, useProfile } from "@/features/auth/api";
 
 export function ProfileView() {
 	const { t } = useTranslation();
+	const router = useRouter();
 	const profile = useProfile();
 	const logout = useLogout();
 
@@ -20,11 +22,21 @@ export function ProfileView() {
 
 	return (
 		<YStack grow={1} justify="center" items="center" gap="4" p="5" bg="surface">
-			<Text fontSize="8" fontWeight="bold">
-				{user?.initials ?? "…"}
-			</Text>
-			<Text fontSize="6">{user?.fullName ?? user?.email}</Text>
-			<Text color="on-surface-variant">{user?.email}</Text>
+			<Display>{user?.initials ?? "…"}</Display>
+			<Headline size="md">{user?.fullName ?? user?.email}</Headline>
+			<Body size="sm" color="on-surface-variant">
+				{user?.email}
+			</Body>
+
+			<Button
+				theme="primary"
+				onPress={() => {
+					track(events.auth.recipesButtonClicked);
+					router.push("/recipes");
+				}}
+			>
+				{t("recipes.navLabel")}
+			</Button>
 
 			<Button
 				theme="error"

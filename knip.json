@@ -21,6 +21,8 @@
     "apps/mobile": {
       "entry": [
         "app/**/*.tsx",
+        "animations.native.ts",
+        "components/index.ts",
         "tamagui.config.ts"
       ]
     }

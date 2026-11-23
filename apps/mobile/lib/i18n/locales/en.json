@@ -13,5 +13,69 @@
 		"password": "Password",
 		"confirmPassword": "Confirm password",
 		"requestFailed": "Request failed"
+	},
+	"recipes": {
+		"navLabel": "Recipes",
+		"eyebrow": "Culinary collection",
+		"title": "Your Recipes",
+		"subtitle": "Balanced, tested and ready to plan into your week.",
+		"count_one": "{{count}} recipe",
+		"count_other": "{{count}} recipes",
+		"catalogue": "Dish catalogue",
+		"sort": "Sort: Recently added",
+		"minutes": "{{minutes}} min",
+		"servings_one": "{{count}} serving",
+		"servings_other": "{{count}} servings",
+		"card": {
+			"open": "Open recipe: {{title}}"
+		},
+		"source": {
+			"manual": "Manual note",
+			"link": "Imported from a link",
+			"image": "Scanned from a photo",
+			"pdf": "Imported from PDF",
+			"suggestion": "Kęs suggestion"
+		},
+		"empty": {
+			"title": "No recipes yet",
+			"body": "Your collection is empty. New recipes will appear here."
+		},
+		"error": {
+			"title": "Couldn't load recipes",
+			"body": "Check your connection and try again.",
+			"retry": "Try again"
+		},
+		"detail": {
+			"back": "Back to recipes",
+			"delete": "Delete",
+			"deleteConfirm": "Tap again to delete",
+			"deleteFailed": "Couldn't delete the recipe. Try again.",
+			"notFound": {
+				"title": "Recipe not found",
+				"body": "It may have been deleted from your collection."
+			},
+			"error": {
+				"title": "Couldn't load the recipe",
+				"body": "Check your connection and try again.",
+				"retry": "Try again"
+			},
+			"ingredients": "Ingredients",
+			"steps": "Preparation",
+			"stepsCount_one": "{{count}} step",
+			"stepsCount_other": "{{count}} steps",
+			"notes": "Your cooking notes",
+			"optional": "optional",
+			"stepDuration": "about {{minutes}} min",
+			"sourceLink": "Imported from: {{host}}",
+			"facts": {
+				"title": "Details",
+				"total": "Total",
+				"prep": "Prep",
+				"cook": "Cook",
+				"servings": "Servings",
+				"cuisine": "Cuisine"
+			},
+			"equipment": "Required equipment"
+		}
 	}
 }
