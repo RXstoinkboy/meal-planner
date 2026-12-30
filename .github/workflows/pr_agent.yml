@@ -1,0 +1,32 @@
+name: PR Agent
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+  issue_comment:
+
+jobs:
+  pr_agent_job:
+    if: ${{ github.event.sender.type != 'Bot' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - name: PR Agent action step
+        uses: the-pr-agent/pr-agent@v0.51.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENCODE_GO_API_KEY: ${{ secrets.OPENCODE_GO_API_KEY }}
+          config.model: "opencode_go/deepseek-v4.1-flash"
+          config.fallback_models: '[]'
+          config.ai_timeout: "180"
+          config.reasoning_effort: "low"
+          config.additional_reasoning_effort_models: '["opencode_go/deepseek-v4.1-flash"]'
+          # OpenCode Go rejects requests without x-opencode-session; LiteLLM only
+          # forwards it from litellm_session_id, which PR-Agent sets only when this is true.
+          LITELLM.ADD_SESSION_ID_TO_REQUESTS: "true"
+          github_action_config.auto_review: "true"
+          github_action_config.auto_describe: "true"
+          github_action_config.auto_improve: "true"
